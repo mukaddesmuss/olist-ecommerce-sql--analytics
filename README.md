@@ -90,14 +90,32 @@ Items and reviews are aggregated to one row per order **before** joining
 5. Plan stock and delivery capacity ahead of Black Friday.
 
 ## Power BI dashboard
-`powerbi/Olist_Dashboard.pbix` connects to the SQL Server views
-(`vw_delivered_orders`, `vw_sales_items`, `vw_monthly_sales`, `vw_customer_rfm`).
-It has three pages: sales, customers (RFM) and delivery. The headline cards
-match the SQL results: revenue R$13.22M, AOV 137.04, repeat customers 3.00%.
+`powerbi/Olist_Advanced.pbix` is a five-page report built on a star-style model
+over the SQL Server views: `vw_sales_items` and `vw_delivered_orders` (facts),
+`vw_customer_rfm` (customer dimension), plus a calendar, state and category
+dimension. Measures (revenue, orders, AOV, repeat rate, late rate, review score,
+MoM, YoY, YTD, Pareto share) live in one measures table. The headline cards
+match the SQL results: revenue R$13.22M, 96,478 orders, 93,358 customers,
+AOV 137.04, repeat customers 3.00%. The dark theme is in `powerbi/Olist_Tema.json`.
 
-| Sales | Customers | Delivery |
-|---|---|---|
-| ![Sales](powerbi/screenshots/01_sales.png) | ![Customers](powerbi/screenshots/02_customers.png) | ![Delivery](powerbi/screenshots/03_delivery.png) |
+Pages: executive summary, sales and products (Pareto), customers (RFM),
+delivery and satisfaction, and a state detail page reached by drill-through.
+The drill-through was set up but not tested end to end.
+
+| Executive summary | Sales and products |
+|---|---|
+| ![Executive summary](powerbi/screenshots/01_executive_summary.png) | ![Sales and products](powerbi/screenshots/02_sales_products.png) |
+
+| Customers (RFM) | Delivery and satisfaction |
+|---|---|
+| ![Customers](powerbi/screenshots/03_customers_rfm.png) | ![Delivery](powerbi/screenshots/04_delivery_satisfaction.png) |
+
+![State detail](powerbi/screenshots/05_state_detail.png)
+
+Notes: the dashboard shows all states, where Alagoas (397 delivered orders)
+has the highest late rate; the 17.4% Maranhao figure above applies only to
+states with 500+ orders. Total rows of month-over-month and year-over-year
+measures are intentionally blank because a ratio of totals has no meaning.
 
 Open the file in Power BI Desktop and refresh the data (server `localhost\SQLEXPRESS`,
 database `OlistEcommerce`).
